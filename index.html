@@ -1,38 +1,2107 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greg & Terry: The Great Gummy Escape</title>
-<style>
-:root{--ink:#28172f;--cream:#fff6df;--pink:#ff7091;--yellow:#ffd86a;--shadow:0 12px 0 #160d1e55,0 20px 36px #160d1e40}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#24142d;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;display:grid;place-items:center;padding:16px}.game{width:min(1120px,100%);background:var(--cream);border:6px solid #fff9;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);position:relative}.topbar{height:62px;background:#fff9ed;border-bottom:2px solid #f1e4ce;display:flex;align-items:center;justify-content:space-between;padding:0 22px}.brand{font-weight:1000;color:#6b3b71}.brand span{color:#e65378}.top-actions{display:flex;gap:8px}.top-actions button,.control-btn,.next-level{border:2px solid #e8d8c6;background:white;color:var(--ink);font-weight:900;border-radius:99px;padding:9px 13px;cursor:pointer}.screen{display:none;min-height:650px;padding:24px}.screen.active{display:block}.game-screen{background:linear-gradient(180deg,#f9edda,#fff8eb)}.hud{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto 15px}.pill{background:#6b3b71;color:white;padding:9px 14px;border-radius:99px;font-size:.84rem;font-weight:900}.dots{display:flex;gap:5px;flex:1;max-width:350px}.dot{height:8px;border-radius:9px;flex:1;background:#e6d9c8}.dot.current{background:#ff7091}.dot.done{background:#7ecfa7}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.7fr);gap:18px;max-width:1040px;margin:auto}.stage{position:relative;overflow:hidden;min-height:430px;aspect-ratio:1.55;border:5px solid white;border-radius:22px;background:#d49b6a;box-shadow:0 8px 0 #dfc5a5}.stage-photo{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.photo-fallback{position:absolute;inset:0;background:linear-gradient(#ffce8b 0 42%,#9d573e 42% 100%);overflow:hidden}.fallback-shelves{position:absolute;inset:12% 0 38%;background:repeating-linear-gradient(90deg,transparent 0 10%,#874e4277 10.3% 11%,transparent 11.3% 20%),repeating-linear-gradient(0deg,#fff1d255 0 28%,#885442 29% 31%,#f3d09a 32% 35%)}.fallback-sign{position:absolute;top:3%;left:50%;transform:translateX(-50%);background:#fff0c8;border:3px solid #a95056;padding:4px 14px;border-radius:8px;font-weight:1000;color:#9b3151}.fallback-tubs{position:absolute;left:4%;right:4%;bottom:14%;height:45%;display:flex;gap:1.4%;align-items:stretch}.fallback-tub{flex:1;border:4px solid #efffffbf;border-radius:12px 12px 5px 5px;background:linear-gradient(90deg,#ffffff95,#d7f4ff77 30%,#ffffff66);display:grid;place-items:center;text-align:center;color:#fff;font-size:clamp(.65rem,1.4vw,1rem);font-weight:1000;text-shadow:0 2px 3px #442}.fallback-tub:nth-child(1){background:#ef8681}.fallback-tub:nth-child(2){background:#63a7c7}.fallback-tub:nth-child(3){background:#63ad68}.fallback-tub:nth-child(4){background:#f6cb59}.fallback-tub:nth-child(5){background:#bd6d54}.tub-sweets{font-size:clamp(1.2rem,4vw,2.4rem);display:block}.fallback-counter{position:absolute;bottom:0;left:0;right:0;height:39%;background:linear-gradient(#a86643,#653c31);border-top:12px solid #e8ba72}.hotspot{position:absolute;z-index:3;border:0;background:transparent;cursor:pointer;border-radius:14px}.hotspot:hover{background:#fff3;box-shadow:0 0 0 3px #fff9}.keys-hotspot{left:41%;top:46%;width:17%;height:37%}.greg-hotspot{left:61%;top:37%;width:17%;height:25%}.lock-hotspot{left:61%;top:58%;width:15%;height:22%}.hotspot-hint{position:absolute;z-index:4;pointer-events:none;background:#fff7d9;color:#452747;border:2px solid white;border-radius:9px;padding:5px 9px;font-size:clamp(.64rem,1.4vw,.83rem);font-weight:1000;box-shadow:0 3px 0 #754459}.keys-hint{left:43%;top:42%}.greg-hint{left:62%;top:33%}.lock-hint{left:62%;top:79%}.scene-badge{position:absolute;z-index:4;left:50%;top:3%;transform:translateX(-50%);background:#fff6dd;border:2px solid white;border-radius:99px;padding:7px 13px;font-weight:1000}.scoop-tool{position:absolute;z-index:6;left:4%;bottom:5%;width:clamp(68px,10vw,100px);height:clamp(68px,10vw,100px);border:0;border-radius:50%;background:#fff6dd;color:#52344e;font-size:2.7rem;box-shadow:0 6px 0 #bc8e54;cursor:grab;touch-action:none}.scoop-tool small{display:block;font:900 .63rem system-ui}.scoop-trail{position:absolute;z-index:5;pointer-events:none;font-size:3rem;display:none}.panel{background:#fffaf2;border:2px solid #f0dfc8;border-radius:22px;padding:19px;box-shadow:0 8px 0 #ead9c5;display:flex;flex-direction:column;gap:12px}.panel h1{font-size:1.45rem;margin:0}.panel p{font-size:.92rem;line-height:1.5;margin:0;color:#65556a}.instructions{background:#fff0d4;border-radius:13px;padding:12px;font-size:.87rem;font-weight:750;line-height:1.45}.status{min-height:44px;text-align:center;font-size:.9rem;font-weight:900;color:#76546f}.progress-track{height:12px;background:#efe2d1;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#ffa75f,#ed5e83);transition:width .25s}.footer{max-width:1040px;margin:16px auto 0;color:#705f71;font-size:.78rem;display:flex;justify-content:space-between}.overlay{position:absolute;inset:0;background:#24142de8;z-index:10;display:none;place-items:center;padding:20px}.overlay.show{display:grid}.modal{max-width:520px;width:100%;background:#fff8e9;border-radius:24px;padding:28px;text-align:center;box-shadow:var(--shadow)}.modal-art{font-size:clamp(4rem,14vw,8rem);line-height:1.1}.modal h2{font-size:2rem;margin:10px}.modal p{line-height:1.55}.ending{background:linear-gradient(145deg,#593877,#bf6280);color:white;text-align:center;display:none;min-height:650px;padding:50px 25px;align-items:center;justify-content:center;flex-direction:column}.ending.active{display:flex}.ending .art{font-size:7rem}.ending h1{font-size:clamp(2.5rem,7vw,5rem);margin:8px}.ending p{max-width:600px;line-height:1.65;color:#fff1e9}.hidden{display:none!important}@media(max-width:760px){body{padding:8px}.game{border-width:4px;border-radius:19px}.screen{padding:15px}.layout{grid-template-columns:1fr}.stage{min-height:280px}.panel{padding:15px}.hud{flex-wrap:wrap}.dots{order:3;max-width:none;flex-basis:100%}.topbar{padding:0 12px}.footer{flex-direction:column}.scene-badge{font-size:.68rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Greg's Gummy Escape</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      background: #28172f;
+      color: #28172f;
+      font-family: "Trebuchet MS", system-ui, sans-serif;
+    }
+    body.hand-cursor-active,
+    body.hand-cursor-active * { cursor: none !important; }
+    .hand-cursor {
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      transform: translate(-12%, -12%);
+      font-size: clamp(26px, 3.2vw, 42px);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 2px 2px #28172f99);
+    }
+    .hand-cursor.is-visible { opacity: 1; }
+    .hand-cursor.is-grabbing { transform: translate(-50%, -50%); }
+    @keyframes inventory-roll-out {
+      from { clip-path: inset(0 100% 0 0 round 8px); }
+      to { clip-path: inset(0 0 0 0 round 8px); }
+    }
+    @keyframes inventory-item-reveal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    main { width: min(1100px, 100%); }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      color: white;
+    }
+    h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); }
+    button { font: inherit; }
+    #restart {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 15px;
+      background: #fff6df;
+      color: #28172f;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .scene {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1678 / 937;
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      --bag-display-width: clamp(130px, 16%, 190px);
+      --bag-open-width: clamp(155px, 20%, 235px);
+      --bag-inventory-gap: 12px;
+      --ui-inset: 10px;
+      border: 4px solid white;
+      border-radius: 18px;
+      background: #a77050;
+      box-shadow: 0 12px 30px #130a1b77;
+    }
+    .scene-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .inventory {
+      position: absolute;
+      z-index: 7;
+      --inventory-bag-width: clamp(38px, 5vw, 58px);
+      left: calc(var(--ui-inset) + var(--bag-display-width) + var(--bag-inventory-gap));
+      top: var(--ui-inset);
+      bottom: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: calc(100% - 24px);
+      padding: 6px;
+      border: 1px solid #fff6df;
+      border-radius: 8px;
+      background: #fff6dfdd;
+      box-shadow: 0 2px 6px #130a1b55;
+      color: #28172f;
+    }
+    .inventory.is-open {
+      left: calc(var(--ui-inset) + var(--bag-open-width) + var(--bag-inventory-gap));
+      animation: inventory-roll-out .55s cubic-bezier(.2, .75, .3, 1) both;
+    }
+    .bag-discovery-target {
+      z-index: 3;
+      left: 83%;
+      top: 41%;
+      width: 15%;
+      height: 13%;
+    }
+    .bag-discovery-target:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+    .bag-pickup {
+      position: absolute;
+      z-index: 6;
+      --bag-drop-top: var(--ui-inset);
+      left: 50%;
+      top: var(--bag-drop-top);
+      display: grid;
+      width: var(--bag-display-width);
+      aspect-ratio: 1;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: translateX(-50%);
+      cursor: pointer;
+    }
+    .bag-pickup[aria-expanded="true"] { width: var(--bag-open-width); }
+    .bag-pickup > #bagImage,
+    .inventory-bag img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 4px #130a1b88);
+    }
+    .bag-contents {
+      position: absolute;
+      z-index: 1;
+      top: 24%;
+      left: 12%;
+      display: none;
+      width: 76%;
+      height: 55%;
+      clip-path: polygon(8% 0, 92% 0, 100% 14%, 96% 79%, 81% 100%, 19% 100%, 4% 79%, 0 14%);
+      pointer-events: none;
+    }
+    .bag-pickup[aria-expanded="true"] .bag-contents { display: block; }
+    .bag-content-slot {
+      position: absolute;
+      display: grid;
+      min-width: 0;
+      place-items: center;
+    }
+    .bag-content-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: none;
+      clip-path: polygon(8% 18%, 30% 3%, 54% 11%, 79% 0, 97% 25%, 88% 49%, 100% 74%, 70% 96%, 44% 88%, 17% 100%, 0 69%, 13% 43%);
+    }
+    .bag-content-slot[data-item="Haribo Key"] img {
+      width: 86%;
+      height: 95%;
+      transform: rotate(30deg) scale(1.12);
+    }
+    .bag-pickup:focus-visible,
+    .inventory-bag:focus-visible,
+    .inventory-slot:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 3px;
+    }
+    .bag-pickup:hover,
+    .target:hover:not([aria-pressed="true"]),
+    .inventory-slot:hover:not([aria-pressed="true"]) {
+      cursor: pointer;
+    }
+    .inventory-bag {
+      display: grid;
+      flex: 0 0 var(--inventory-bag-width);
+      width: var(--inventory-bag-width);
+      aspect-ratio: 1;
+      padding: 3px;
+      place-items: center;
+      border: 1px solid #ffd44f;
+      border-radius: 8px;
+      background: #fff6df;
+      cursor: pointer;
+    }
+    .inventory-slots {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .inventory-entry {
+      position: relative;
+      display: grid;
+      width: clamp(30px, 4vw, 48px);
+      aspect-ratio: 1;
+      place-items: center;
+    }
+    .inventory-slot {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      place-items: center;
+      overflow: visible;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .inventory-remove {
+      position: absolute;
+      z-index: 2;
+      bottom: -9px;
+      left: 50%;
+      display: grid;
+      width: 15px;
+      height: 15px;
+      padding: 0;
+      place-items: center;
+      transform: translateX(-50%);
+      border: 1px solid white;
+      border-radius: 50%;
+      background: #d84555;
+      color: white;
+      font: 900 11px/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .inventory-remove[hidden] { display: none; }
+    .inventory-count {
+      position: absolute;
+      z-index: 3;
+      top: -4px;
+      right: -4px;
+      display: grid;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+      place-items: center;
+      border: 1px solid white;
+      border-radius: 999px;
+      background: #d84555;
+      color: white;
+      font: 800 10px/1 system-ui, sans-serif;
+      pointer-events: none;
+    }
+    .inventory-count[hidden] { display: none; }
+    .inventory-slot[aria-pressed="true"] {
+      cursor: default;
+    }
+    .inventory-slot img {
+      display: block;
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 3px #ffd44f);
+    }
+    .inventory-drag-copy {
+      position: absolute;
+      z-index: 10;
+      width: min(6%, 52px);
+      aspect-ratio: 1;
+      object-fit: contain;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 3px 4px #130a1b88);
+      pointer-events: none;
+    }
+    .inventory-entry[data-item="Haribo Key"] .inventory-slot img {
+      width: 82%;
+      height: 82%;
+      transform: rotate(30deg);
+    }
+    .inventory-slot[aria-pressed="true"] img {
+      filter: drop-shadow(0 0 5px #fff080);
+    }
+    .inventory.is-open .inventory-slot img {
+      animation: inventory-item-reveal .3s ease-out both;
+    }
+    .inventory.is-open .inventory-entry:nth-child(2) .inventory-slot img { animation-delay: .06s; }
+    .inventory.is-open .inventory-entry:nth-child(3) .inventory-slot img { animation-delay: .12s; }
+    .inventory.is-open .inventory-entry:nth-child(4) .inventory-slot img { animation-delay: .18s; }
+    .inventory.is-open .inventory-entry:nth-child(5) .inventory-slot img { animation-delay: .24s; }
+    .inventory.is-open .inventory-entry:nth-child(6) .inventory-slot img { animation-delay: .3s; }
+    .target {
+      position: absolute;
+      z-index: 2;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .target[aria-pressed="true"] { cursor: default; }
+    .eggs-target.wiggle {
+      box-shadow: inset 0 0 0 3px #ffd44f;
+      animation: container-wiggle .45s ease-in-out;
+    }
+    .target:focus-visible { outline: none; }
+    .keys-target:focus-visible,
+    .eggs-target:focus-visible,
+    .candy-target:focus-visible {
+      box-shadow: inset 0 0 0 3px #fff;
+    }
+    .scoop-target:focus-visible .scoop-art {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+    .lock-target:focus-visible ~ .lock-open {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+    .popup {
+      position: absolute;
+      z-index: 8;
+      top: 8%;
+      left: 50%;
+      max-width: 90%;
+      margin: 0;
+      padding: 10px 16px;
+      transform: translateX(-50%);
+      border: 2px solid white;
+      border-radius: 999px;
+      background: #ffe2dc;
+      color: #7d2932;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 3px 10px #28172f66;
+      animation: popup-in .2s ease-out both;
+      pointer-events: none;
+    }
+    .intro-popup {
+      top: 50%;
+      left: 17%;
+      width: min(38%, 340px);
+      border-radius: 16px;
+      transform: translate(-50%, -100%);
+      animation: intro-popup-in .2s ease-out both;
+    }
+    .padlocked-popup {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: white;
+      box-shadow: none;
+      text-shadow: 0 2px 4px #28172fcc;
+    }
+    .keys-target { left: 71.5%; top: 51%; width: 11%; height: 35%; }
+    .eggs-target { left: 4%; top: 51%; width: 17%; height: 35%; }
+    .greg-hotspot {
+      z-index: 4;
+      left: 13.5%;
+      top: 58%;
+      width: max(4.5%, 32px);
+      height: max(7%, 32px);
+      transform: translate(-50%, -50%);
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .greg-hotspot:focus-visible {
+      outline: 3px solid white;
+      outline-offset: 2px;
+    }
+    .smurfs-target { left: 18%; top: 51%; width: 11%; height: 35%; }
+    .bears-target { left: 29%; top: 51%; width: 12%; height: 35%; }
+    .watermelons-target { left: 41%; top: 51%; width: 12%; height: 35%; }
+    .cola-target { left: 53%; top: 51%; width: 12%; height: 35%; }
+    .berries-target { left: 64%; top: 51%; width: 8%; height: 35%; }
+    .lock-target { z-index: 5; left: 7%; top: 60%; width: 6%; height: 16%; }
+    .scoop-target {
+      left: 82%;
+      top: 70%;
+      width: 17%;
+      height: 17%;
+      touch-action: none;
+    }
+    .scoop-target[aria-pressed="true"] .scoop-art { visibility: hidden; }
+    .moving-scoop {
+      position: absolute;
+      z-index: 8;
+      left: 0;
+      top: 0;
+      width: 17%;
+      height: auto;
+      pointer-events: none;
+      transform: translate(-40%, -55%) rotate(195deg) scaleY(-1);
+    }
+    .moving-scoop.is-loaded {
+      pointer-events: auto;
+      cursor: grab;
+    }
+    .moving-scoop.is-loaded:active { cursor: grabbing; }
+    .moving-scoop.is-held {
+      transform: translate(-93%, -47%) rotate(195deg) scaleY(-1);
+    }
+    .moving-scoop-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 3px 3px #28172f88);
+      pointer-events: none;
+    }
+    .candy-drop {
+      position: absolute;
+      z-index: 9;
+      transform: translate(-50%, -50%);
+      object-fit: contain;
+      filter: drop-shadow(0 2px 3px #28172f88);
+      pointer-events: none;
+    }
+    .scooped-candy {
+      position: absolute;
+      z-index: 1;
+      left: 53%;
+      top: 34%;
+      width: 42%;
+      height: 40%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 2px #28172f88);
+    }
+    .scoop-art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 3px #28172f88);
+      transform: rotate(195deg) scaleY(-1);
+    }
+    .key-item {
+      position: absolute;
+      z-index: 8;
+      left: 0;
+      top: 0;
+      width: 4%;
+      height: 10%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 3px #28172f88);
+      transform: translate(-50%, -50%) rotate(35deg);
+      transition: transform .2s ease;
+    }
+    .key-item.selected {
+      transform: translate(-50%, -50%) rotate(90deg) scale(1.08);
+    }
+    .scooped-key {
+      position: absolute;
+      z-index: 2;
+      left: 53%;
+      top: 34%;
+      width: 42%;
+      height: 40%;
+      object-fit: contain;
+      transform: rotate(35deg) scale(1.12);
+      filter: drop-shadow(0 2px 2px #28172f88);
+    }
+    .lock-open {
+      position: absolute;
+      z-index: 4;
+      left: 8.5%;
+      top: 63.5%;
+      width: 3%;
+      height: 9%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 3px #28172f88);
+      pointer-events: none;
+    }
+    .lock-opened {
+      left: 7.75%;
+      top: 61.25%;
+      width: 4.5%;
+      height: 13.5%;
+    }
+    .greg-character {
+      position: absolute;
+      z-index: 5;
+      left: 13.5%;
+      top: 58%;
+      width: 3.5%;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+    }
+    .sad-greg {
+      animation: sad-wobble 2s ease-in-out infinite;
+    }
+    .happy-greg { z-index: 7; }
+    @keyframes sad-wobble {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+      50% { transform: translate(-50%, -50%) rotate(3deg); }
+    }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(28%) scale(.25); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes popup-in {
+      from { opacity: 0; transform: translate(-50%, -10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes intro-popup-in {
+      from { opacity: 0; transform: translate(-50%, calc(-100% - 10px)); }
+      to { opacity: 1; transform: translate(-50%, -100%); }
+    }
+    @keyframes container-wiggle {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+    @media (max-width: 760px) {
+      .scene {
+        --bag-display-width: clamp(118px, 20%, 165px);
+        --bag-open-width: clamp(145px, 24%, 195px);
+      }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .scene { border-width: 2px; border-radius: 12px; }
+      .scene {
+        --bag-display-width: clamp(96px, 30%, 145px);
+        --bag-open-width: clamp(112px, 34%, 150px);
+        --bag-inventory-gap: 4px;
+        --ui-inset: 6px;
+      }
+      .inventory {
+        --inventory-bag-width: 30px;
+        gap: 4px;
+        padding: 4px;
+      }
+      .inventory-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+      .inventory-entry { width: clamp(24px, 8vw, 34px); }
+      .bag-discovery-target { left: 83%; top: 41%; width: 15%; height: 13%; }
+      .intro-popup { left: 36%; top: 49%; width: min(68%, 280px); padding: 8px 10px; font-size: .9rem; }
+      .moving-scoop { width: 17%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-<main class="game" aria-label="Greg and Terry gummy escape game">
-<header class="topbar"><div class="brand">🍬 SWEET <span>ESCAPE</span> LAB</div><div class="top-actions"><button id="soundBtn">🔇 Sound off</button><button id="restartBtn">↻ Restart</button></div></header>
-<section class="screen game-screen active" id="gameScreen"><div class="hud"><div class="pill" id="levelPill">LEVEL 1 / 4 · RESCUE GREG</div><div class="dots"><i class="dot current"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="pill">🍒 Family reunion mission</div></div><div class="layout"><div id="visualArea"></div><aside class="panel"><div><span class="pill" style="display:inline-block;margin-bottom:10px">THE CANDY SHOP</span><h1>Get Greg out of the jar!</h1></div><p>A Haribo key is hidden among the sweets. Use the scoop to fish it out, unlock the fried-egg tub, and free Greg.</p><div class="instructions" id="instructions">Drag the scoop to the green HARIBO KEYS tub.</div><div class="progress-track"><div class="fill" id="meter"></div></div><div class="status" id="status" role="status">The scoop is ready. Find the key tub!</div></aside></div><div class="footer"><span>Mouse/touch: drag the scoop to a target · Keyboard: arrow keys + Space</span><span>Hardware-ready: arcade button for scoop · encoder/knob for selection</span></div></section>
-<section class="ending" id="endingScreen"><div class="art">🍳 💛 🍒 🥚🥚</div><div class="pill">LEVEL 1 COMPLETE</div><h1>Greg is out!</h1><p>He’s free and ready to search the candy shop for Terry and their unhatched eggs.</p><button class="next-level" id="playAgainBtn">Play level 1 again</button></section>
-<div class="overlay" id="modalOverlay" role="dialog"><div class="modal"><div class="modal-art" id="modalArt">🗝️</div><h2 id="modalTitle">A key!</h2><p id="modalText"></p><button class="control-btn" id="modalButton">Use the key →</button></div></div>
-<div class="overlay" id="jokeOverlay" role="dialog"><div class="modal"><div class="modal-art">🧼👐</div><h2>Hands off the gummies!</h2><p id="jokeText">Use the scoop! Those hands have been touching door handles, buttons, and who-knows-what.</p><button class="control-btn" id="jokeClose">Got it!</button></div></div>
-</main>
-<script>
-(()=>{const $=id=>document.getElementById(id);let phase='find-key',dragging=false,sound=false;
-function drawShop(){ $('visualArea').innerHTML=`<div class="stage" id="stage"><img class="stage-photo" id="shopPhoto" src="assets/level-1-candy-shop.jpg" alt="Candy shop scoop containers" onerror="this.style.display='none';document.getElementById('photoFallback').classList.remove('hidden')"><div class="photo-fallback hidden" id="photoFallback" aria-hidden="true"><div class="fallback-shelves"></div><div class="fallback-sign">SWEET TREATS!</div><div class="fallback-tubs"><div class="fallback-tub"><span><i class="tub-sweets">🍉</i>HARIBO<br>WATERMELONS</span></div><div class="fallback-tub"><span><i class="tub-sweets">🥤</i>COLA BOTTLES</span></div><div class="fallback-tub"><span><i class="tub-sweets">🫐</i>SMURFS</span></div><div class="fallback-tub"><span><i class="tub-sweets">🗝️</i>HARIBO<br>KEYS</span></div><div class="fallback-tub"><span><i class="tub-sweets">🍳</i>HARIBO<br>FRIED EGGS</span></div></div><div class="fallback-counter"></div></div><div class="scene-badge">LEVEL 1: RESCUE GREG!</div><span class="hotspot-hint keys-hint" id="keysHint">HARIBO KEYS</span><span class="hotspot-hint greg-hint" id="gregHint">GREG IS IN HERE!</span><span class="hotspot-hint lock-hint" id="lockHint">🔒 LOCK</span><button class="hotspot keys-hotspot" id="keysTarget" aria-label="Haribo Keys container"></button><button class="hotspot greg-hotspot" id="gregTarget" aria-label="Greg container"></button><button class="hotspot lock-hotspot" id="lockTarget" aria-label="Padlock"></button><button class="scoop-tool" id="scoop" aria-label="Drag scoop">🥄<small>DRAG SCOOP</small></button><span class="scoop-trail" id="scoopTrail">🥄</span></div>`;
-$('keysTarget').onclick=()=>dirtyHands('The key is hiding in the sweets. Use the scoop, not those bare hands!');$('gregTarget').onclick=()=>handleGreg();$('lockTarget').onclick=()=>handleLock();const scoop=$('scoop');scoop.addEventListener('pointerdown',startDrag)}
-function startDrag(e){if(phase!=='find-key')return;e.preventDefault();dragging=true;$('scoopTrail').style.display='block';scoopMove(e);window.addEventListener('pointermove',scoopMove);window.addEventListener('pointerup',endDrag,{once:true})}
-function scoopMove(e){if(!dragging)return;const stage=$('stage').getBoundingClientRect(),trail=$('scoopTrail');trail.style.left=(e.clientX-stage.left-24)+'px';trail.style.top=(e.clientY-stage.top-24)+'px'}
-function endDrag(e){dragging=false;window.removeEventListener('pointermove',scoopMove);$('scoopTrail').style.display='none';const r=$('keysTarget').getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)findKey();else $('status').textContent='Almost! Guide the scoop into the HARIBO KEYS tub.'}
-function findKey(){if(phase!=='find-key')return;phase='key-found';$('scoop').classList.add('hidden');$('keysHint').classList.add('hidden');$('meter').style.width='35%';showModal('🗝️','You found the Haribo key!','The scoop lifts a shiny key out of the candy and the key grows to a useful size. Now unlock Greg’s fried-egg container!','Use the key →',()=>{phase='use-key';$('status').textContent='The key is ready. Click the lock.';$('instructions').textContent='Tap the padlock on Greg’s fried-egg tub.';$('meter').style.width='60%';$('lockHint').textContent='USE KEY HERE';$('lockHint').style.background='#ffe56b'})}
-function handleGreg(){if(phase==='find-key')dirtyHands('Greg is trapped behind the lock. Scoop out the Haribo key first!');else if(phase==='use-key')dirtyHands('Not yet—use the key on the little padlock, not on Greg!');else freeGreg()}
-function handleLock(){if(phase==='find-key')dirtyHands('No key, no entry! Scoop a Haribo key out of the KEY tub first.');else if(phase==='use-key'){phase='unlocked';$('lockHint').textContent='🔓 UNLOCKED';$('lockHint').style.background='#b8f5c3';$('gregHint').textContent='CLICK TO RESCUE GREG';$('status').textContent='Click! Now rescue Greg.';$('instructions').textContent='The padlock is open. Click Greg to help him out.';$('meter').style.width='82%'}else if(phase==='unlocked')$('status').textContent='The padlock is open—Greg is ready!'}
-function freeGreg(){if(phase!=='unlocked')return;phase='complete';$('meter').style.width='100%';$('gregHint').classList.add('hidden');showModal('🍳','Greg the Egg is free!','The lid pops open and Greg expands onto the counter, ready to find Terry and their unhatched eggs!','Finish Level 1',()=>{$('gameScreen').classList.remove('active');$('endingScreen').classList.add('active')})}
-function dirtyHands(text){$('jokeText').textContent=text+' No bare-hand grabs—this is a scoop-only operation, and the candy inspector is watching. 👀';$('jokeOverlay').classList.add('show')}
-function showModal(art,title,text,button,action){$('modalArt').textContent=art;$('modalTitle').textContent=title;$('modalText').textContent=text;$('modalButton').textContent=button;$('modalButton').onclick=()=>{$('modalOverlay').classList.remove('show');action&&action()};$('modalOverlay').classList.add('show')}
-$('jokeClose').onclick=()=>$('jokeOverlay').classList.remove('show');$('restartBtn').onclick=reset;$('playAgainBtn').onclick=reset;$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modalOverlay').classList.remove('show');$('jokeOverlay').classList.remove('show')}if((e.code==='Space'||e.key==='Enter')&&phase==='find-key'){e.preventDirty;findKey()}});
-function reset(){phase='find-key';$('endingScreen').classList.remove('active');$('gameScreen').classList.add('active');$('modalOverlay').classList.remove('show');$('jokeOverlay').classList.remove('show');$('meter').style.width='0%';$('status').textContent='The scoop is ready. Find the key tub!';$('instructions').textContent='Drag the scoop to the green HARIBO KEYS tub.';drawShop()}
-reset();})();
-</script>
+  <main>
+    <header>
+      <h1>Help Greg escape! 🍬</h1>
+      <button id="restart" type="button">↻ Restart</button>
+    </header>
+    <div class="scene" id="scene" aria-label="Candy shop escape scene">
+      <img
+        class="scene-photo"
+        src="./background.jpg"
+        alt="Candy shop counter with Haribo tubs and a candy scoop."
+      >
+      <button class="target bag-discovery-target" id="bagDiscoveryTarget" type="button" aria-label="Find the candy bag above the scoop sign"></button>
+      <button class="target keys-target" id="keysTarget" type="button" aria-label="Haribo Keys container"></button>
+      <button class="target eggs-target" id="eggsTarget" type="button" aria-label="Haribo Fried Eggs container"></button>
+      <button class="target greg-hotspot" id="gregHotspot" type="button" aria-label="Greg the Egg: Free me!"></button>
+      <button class="target candy-target smurfs-target" type="button" data-candy="Haribo Smurfs" aria-label="Haribo Smurfs container"></button>
+      <button class="target candy-target bears-target" type="button" data-candy="Haribo Gold-Bears" aria-label="Haribo Gold-Bears container"></button>
+      <button class="target candy-target watermelons-target" type="button" data-candy="Haribo Watermelons" aria-label="Haribo Watermelons container"></button>
+      <button class="target candy-target cola-target" type="button" data-candy="Haribo Cola Bottles" aria-label="Haribo Cola Bottles container"></button>
+      <button class="target candy-target berries-target" type="button" data-candy="Haribo Berries" aria-label="Haribo Berries container"></button>
+      <button class="target lock-target" id="lockTarget" type="button" aria-label="Lock on the Haribo Fried Eggs container"></button>
+      <button class="target scoop-target" id="scoopTarget" type="button" aria-label="Pick up the scoop on the tray" aria-pressed="false">
+        <img class="scoop-art" src="./scoop.png" alt="" draggable="false">
+      </button>
+      <div class="moving-scoop" id="movingScoop" aria-hidden="true" hidden>
+        <img class="moving-scoop-art" src="./scoop.png" alt="" draggable="false">
+        <img class="scooped-candy" id="scoopedCandy" alt="" hidden>
+        <img class="scooped-key" id="scoopedKey" src="./keys_multiple.jpg" alt="" hidden>
+      </div>
+      <img class="key-item" id="keyItem" src="./key.png" alt="" aria-hidden="true" hidden>
+      <button class="bag-pickup" id="bagPickup" type="button" aria-label="Open the candy bag inventory" aria-controls="inventory" aria-expanded="false" hidden>
+        <img id="bagImage" src="./bag.png" alt="">
+        <span class="bag-contents" id="bagContents" aria-hidden="true">
+          <span class="bag-content-slot"></span>
+          <span class="bag-content-slot"></span>
+          <span class="bag-content-slot"></span>
+          <span class="bag-content-slot"></span>
+          <span class="bag-content-slot"></span>
+          <span class="bag-content-slot"></span>
+        </span>
+      </button>
+      <img class="lock-open" id="lockClosed" src="./locked.png" alt="" aria-hidden="true">
+      <img class="lock-open lock-opened" id="lockOpen" src="./unlocked.png" alt="" aria-hidden="true" hidden>
+      <img class="greg-character sad-greg" id="sadGreg" src="./sad_greg.png" alt="" aria-hidden="true">
+      <img class="greg-character happy-greg" id="happyGreg" src="./happy_greg.png" alt="" aria-hidden="true" hidden>
+      <section class="inventory" id="inventory" aria-label="Candy inventory" hidden>
+        <div class="inventory-slots" id="inventorySlots" role="group" aria-label="Bag capacity: six item stacks">
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 1"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 2"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 3"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 4"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 5"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+          <div class="inventory-entry">
+            <button class="inventory-slot" type="button" aria-label="Empty inventory slot 6"></button>
+            <button class="inventory-remove" type="button" aria-label="Remove item from inventory" hidden>×</button>
+            <span class="inventory-count" hidden></span>
+          </div>
+        </div>
+      </section>
+      <p class="popup" id="popup" aria-hidden="true" hidden></p>
+    </div>
+    <span class="sr-only" id="message" role="status" aria-live="polite">Greg is still locked in the Haribo Fried Eggs container.</span>
+    <span class="sr-only" id="progress">Greg is still locked in the Haribo Fried Eggs container.</span>
+    <div class="hand-cursor" id="handCursor" aria-hidden="true">🖐️</div>
+  </main>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const candyAssets = {
+        "Haribo Smurfs": "./assets/smurf-single.png",
+        "Haribo Gold-Bears": "./assets/goldbear-single.png",
+        "Haribo Watermelons": "./assets/watermelon-single.png",
+        "Haribo Cola Bottles": "./assets/cola-single.png",
+        "Haribo Berries": "./red%20berry%20single.png",
+        "Haribo Key": "./assets/key-single.png"
+      };
+      const inventoryItemOrder = [
+        "Haribo Smurfs",
+        "Haribo Gold-Bears",
+        "Haribo Watermelons",
+        "Haribo Cola Bottles",
+        "Haribo Berries",
+        "Haribo Key"
+      ];
+      const wastedCandyAssets = {
+        "Haribo Smurfs": [
+          "./smurf_single_papared.png",
+          "./smurf_white.png",
+          "./smurf_yellow.png"
+        ],
+        "Haribo Gold-Bears": [
+          "./redgummybear.png",
+          "./orange%20gummy%20bear.png",
+          "./goldbear_single_green.png",
+          "./yellow.png"
+        ],
+        "Haribo Berries": [
+          "./red%20berry%20single.png",
+          "./black%20berry%20single.png"
+        ]
+      };
+      const inventoryDragAssets = { ...wastedCandyAssets };
+      const scoopCandyAssets = {
+        "Haribo Smurfs": "./assets/smurfs-scoop.png",
+        "Haribo Gold-Bears": "./assets/goldbears-scoop.png",
+        "Haribo Watermelons": "./assets/watermelons-scoop.png",
+        "Haribo Cola Bottles": "./assets/colas-scoop.png",
+        "Haribo Berries": "./assets/berries-scoop.png",
+        "Haribo Key": "./keys_multiple.jpg"
+      };
+      const candyPowerUpNames = {
+        "Haribo Smurfs": "Smurf",
+        "Haribo Gold-Bears": "Gold-Bear",
+        "Haribo Watermelons": "watermelon",
+        "Haribo Cola Bottles": "cola bottle",
+        "Haribo Berries": "berry"
+      };
+      const inventory = [];
+      let scoopSelected = false;
+      let scoopedCandy = null;
+      let scoopedFromTarget = null;
+      let keyFound = false;
+      let keyOnScoop = false;
+      let keySelected = false;
+      let inventoryDragPointerId = null;
+      let inventoryDragItem = null;
+      let inventoryDragStartX = 0;
+      let inventoryDragStartY = 0;
+      let inventoryDragMoved = false;
+      let inventoryDragCopy = null;
+      let suppressNextInventoryClick = false;
+      let bagDiscovered = false;
+      let inventoryOpen = false;
+      let unlocked = false;
+      let complete = false;
+      let scooping = false;
+      let scoopDragging = false;
+      let scoopDragPointerId = null;
+      let scoopPickupPointerId = null;
+      let scoopPickupStartX = 0;
+      let scoopPickupStartY = 0;
+      let scoopPickupMoved = false;
+      let scoopDragStartX = 0;
+      let scoopDragStartY = 0;
+      let scoopDragMoved = false;
+      let suppressNextDragClick = false;
+      let retargetingScoopClick = false;
+      let scoopAnimation = null;
+      let bagAnimation = null;
+      let inventoryTransferAnimation = null;
+      let bagFullNoticeShown = false;
+      let unlocking = false;
+      let unlockAnimation = null;
+      let gregEscapeAnimation = null;
+      let lockOpenAnimation = null;
+      let gregHappyAnimation = null;
+      let popupTimer = null;
+      let bagContentsZIndex = 1;
+      let handPointerDown = false;
+      let lastPointerClientX = 0;
+      let lastPointerClientY = 0;
+      // These points account for the held image's vertical flip and rotation.
+      const scoopGripPoint = { x: 0.93, y: 0.47 };
+      const scoopContactPoint = { x: 0.35, y: 0.50 };
+      const scoopContactArea = [
+        { x: 0.25, y: 0.38 }, { x: 0.35, y: 0.38 }, { x: 0.45, y: 0.38 },
+        { x: 0.25, y: 0.50 }, { x: 0.35, y: 0.50 }, { x: 0.45, y: 0.50 },
+        { x: 0.25, y: 0.62 }, { x: 0.35, y: 0.62 }, { x: 0.45, y: 0.62 }
+      ];
+      const heldScoopTransform = "translate(-93%, -47%) rotate(195deg) scaleY(-1)";
+
+      function say(text, kind = "", popupDuration = 1800) {
+        $("message").textContent = text;
+        const popup = $("popup");
+        if (popupTimer !== null) {
+          clearTimeout(popupTimer);
+          popupTimer = null;
+        }
+        const showPopup = kind === "popup" || kind === "intro" || kind === "padlocked";
+        popup.hidden = !showPopup;
+        popup.classList.toggle("intro-popup", kind === "intro");
+        popup.classList.toggle("padlocked-popup", kind === "padlocked");
+        if (showPopup) {
+          popup.textContent = text;
+          popupTimer = window.setTimeout(() => {
+            popup.hidden = true;
+            popupTimer = null;
+          }, popupDuration);
+        }
+      }
+
+      function updateHandCursor() {
+        const hand = $("handCursor");
+        const grabbing = handPointerDown || scoopSelected || keySelected || scoopDragging;
+        hand.textContent = grabbing ? "✊" : "🖐️";
+        hand.classList.toggle("is-grabbing", grabbing);
+      }
+
+      function trackHandCursor(event) {
+        const hand = $("handCursor");
+        lastPointerClientX = event.clientX;
+        lastPointerClientY = event.clientY;
+        hand.style.left = `${event.clientX}px`;
+        hand.style.top = `${event.clientY}px`;
+        hand.classList.add("is-visible");
+        document.body.classList.add("hand-cursor-active");
+        updateHandCursor();
+      }
+
+      window.addEventListener("pointermove", trackHandCursor);
+      window.addEventListener("pointerover", trackHandCursor);
+      window.addEventListener("pointerdown", () => {
+        handPointerDown = true;
+        updateHandCursor();
+      }, true);
+      window.addEventListener("pointerup", () => {
+        handPointerDown = false;
+        updateHandCursor();
+      }, true);
+      window.addEventListener("pointercancel", () => {
+        handPointerDown = false;
+        updateHandCursor();
+      }, true);
+      document.documentElement.addEventListener("pointerleave", () => {
+        $("handCursor").classList.remove("is-visible");
+        document.body.classList.remove("hand-cursor-active");
+      });
+      window.addEventListener("blur", () => {
+        handPointerDown = false;
+        $("handCursor").classList.remove("is-visible");
+        document.body.classList.remove("hand-cursor-active");
+        updateHandCursor();
+      });
+
+      function wiggleEggsContainer() {
+        const target = $("eggsTarget");
+        target.classList.remove("wiggle");
+        void target.offsetWidth;
+        target.classList.add("wiggle");
+        target.addEventListener("animationend", () => target.classList.remove("wiggle"), { once: true });
+        $("lockClosed").animate([
+          { transform: "translateX(0)" },
+          { transform: "translateX(-3px)" },
+          { transform: "translateX(3px)" },
+          { transform: "translateX(0)" }
+        ], { duration: 450, easing: "ease-in-out" });
+      }
+
+      function updateSelection() {
+        $("scoopTarget").setAttribute("aria-pressed", String(scoopSelected));
+        $("keyItem").classList.toggle("selected", keySelected);
+        $("movingScoop").classList.toggle("is-loaded", hasScoopedItem());
+        $("movingScoop").classList.toggle("is-held", scoopSelected);
+        updateHandCursor();
+        const keySlot = Array.from($("inventorySlots").children)
+          .find((slot) => slot.dataset.item === "Haribo Key");
+        if (keySlot) {
+          keySlot.querySelector(".inventory-slot").setAttribute("aria-pressed", String(keySelected));
+        }
+        $("movingScoop").hidden = !scoopSelected;
+      }
+
+      function createScoopSilhouette() {
+        const vertexCount = 7 + Math.floor(Math.random() * 6);
+        const points = Array.from({ length: vertexCount }, (_, index) => {
+          const angle = -Math.PI / 2 + (2 * Math.PI * index) / vertexCount;
+          const radius = 30 + Math.random() * 24;
+          const x = Math.max(3, Math.min(97,
+            50 + Math.cos(angle) * radius * (0.65 + Math.random() * 0.65)));
+          const y = Math.max(3, Math.min(97,
+            50 + Math.sin(angle) * radius * (0.65 + Math.random() * 0.65)));
+          return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+        });
+        return `polygon(${points.join(", ")})`;
+      }
+
+      function createBagScoopPlacement(point = { x: Math.random(), y: Math.random() }) {
+        const width = 27 + Math.random() * 18;
+        const height = 35 + Math.random() * 20;
+        return {
+          x: Math.max(width / 200, Math.min(1 - width / 200, point.x)),
+          y: Math.max(height / 200, Math.min(1 - height / 200, point.y)),
+          width,
+          height,
+          rotation: Math.random() * 54 - 27,
+          zIndex: bagContentsZIndex++,
+          clipPath: createScoopSilhouette()
+        };
+      }
+
+      function getCandyDropAssets(item, count) {
+        const assets = [...(wastedCandyAssets[item] || [candyAssets[item]])];
+        for (let index = assets.length - 1; index > 0; index -= 1) {
+          const swapIndex = Math.floor(Math.random() * (index + 1));
+          [assets[index], assets[swapIndex]] = [assets[swapIndex], assets[index]];
+        }
+        return Array.from({ length: count }, (_, index) => assets[index % assets.length]);
+      }
+
+      function renderBagContents(dropPlacement = null, droppedIntoSlot = null) {
+        const inventorySlots = Array.from($("inventorySlots").children)
+          .filter((slot) => slot.dataset.item);
+        Array.from($("bagContents").children).forEach((contentSlot, index) => {
+          contentSlot.replaceChildren();
+          const inventorySlot = inventorySlots[index];
+          const item = inventorySlot?.dataset.item;
+          if (!item) {
+            delete contentSlot.dataset.item;
+            delete contentSlot.dataset.clipPath;
+            contentSlot.removeAttribute("style");
+            return;
+          }
+          if (contentSlot.dataset.item !== item) {
+            const placement = inventorySlot === droppedIntoSlot && dropPlacement
+              ? dropPlacement
+              : createBagScoopPlacement();
+            contentSlot.dataset.item = item;
+            contentSlot.dataset.clipPath = placement.clipPath;
+            contentSlot.style.left = `${placement.x * 100}%`;
+            contentSlot.style.top = `${placement.y * 100}%`;
+            contentSlot.style.width = `${placement.width}%`;
+            contentSlot.style.height = `${placement.height}%`;
+            contentSlot.style.transform = `translate(-50%, -50%) rotate(${placement.rotation}deg)`;
+            contentSlot.style.zIndex = String(placement.zIndex);
+          }
+          const image = document.createElement("img");
+          image.src = scoopCandyAssets[item];
+          image.alt = "";
+          image.style.clipPath = contentSlot.dataset.clipPath;
+          contentSlot.append(image);
+        });
+      }
+
+      function getNextInventoryVariantAsset(slot, item) {
+        const assets = inventoryDragAssets[item] || [candyAssets[item]];
+        const nextVariant = Number(slot.dataset.nextVariant || 0) % assets.length;
+        slot.dataset.nextVariant = String((nextVariant + 1) % assets.length);
+        return assets[nextVariant];
+      }
+
+      function updateInventoryEntry(slot) {
+        const item = slot.dataset.item;
+        const itemButton = slot.querySelector(".inventory-slot");
+        const itemImage = itemButton.querySelector("img");
+        const slotNumber = Array.from($("inventorySlots").children).indexOf(slot) + 1;
+        const countBadge = slot.querySelector(".inventory-count");
+        const variants = JSON.parse(slot.dataset.variants || "[]");
+        const count = variants.length;
+        const maxCount = inventoryDragAssets[item]?.length || 1;
+        const action = item === "Haribo Key" ? "Select to use" : "Drag one to use";
+        itemImage.src = variants[0];
+        slot.dataset.count = String(count);
+        countBadge.textContent = `${count}/${maxCount}`;
+        countBadge.hidden = false;
+        itemButton.setAttribute("aria-label", `${item}, quantity ${count}, inventory slot ${slotNumber}. ${action}.`);
+        slot.querySelector(".inventory-remove")
+          .setAttribute("aria-label", `Remove one ${item} from inventory`);
+      }
+
+      function storeInventoryItem(item, destinationSlot, dropPlacement) {
+        const slots = Array.from($("inventorySlots").children);
+        const slotIndex = inventoryItemOrder.indexOf(item);
+        const slot = destinationSlot || slots[slotIndex];
+        if (slotIndex < 0) return false;
+        if (!slot || (slot.dataset.item && slot.dataset.item !== item)) return false;
+        const itemButton = slot.querySelector(".inventory-slot");
+        const removeButton = slot.querySelector(".inventory-remove");
+        if (!slot.dataset.item) {
+          const itemImage = document.createElement("img");
+          slot.dataset.item = item;
+          slot.dataset.variants = "[]";
+          slot.dataset.nextVariant = "0";
+          itemImage.src = candyAssets[item];
+          itemImage.alt = item;
+          itemImage.draggable = false;
+          itemButton.append(itemImage);
+        }
+        const variants = JSON.parse(slot.dataset.variants || "[]");
+        variants.push(getNextInventoryVariantAsset(slot, item));
+        slot.dataset.variants = JSON.stringify(variants);
+        updateInventoryEntry(slot);
+        itemButton.setAttribute("aria-pressed", "false");
+        removeButton.hidden = false;
+        inventory.push(item);
+        renderBagContents(dropPlacement, slot);
+        return true;
+      }
+
+      function storeScoopedItem(destinationSlot, dropPlacement) {
+        const item = keyOnScoop ? "Haribo Key" : scoopedCandy;
+        if (item === null || !storeInventoryItem(item, destinationSlot, dropPlacement)) return null;
+        scoopedFromTarget = null;
+        if (item === "Haribo Key") {
+          keyOnScoop = false;
+          $("scoopedKey").hidden = true;
+          $("progress").textContent = "The key is stored in your inventory. Select it, then click the lock.";
+        } else {
+          scoopedCandy = null;
+          $("scoopedCandy").hidden = true;
+          $("scoopedCandy").removeAttribute("src");
+        }
+        updateSelection();
+        return item;
+      }
+
+      function storedItemMessage(item) {
+        if (item === "Haribo Key") {
+          return "Key stored in your inventory. Select its slot, then click the lock.";
+        }
+        const powerUpName = candyPowerUpNames[item];
+        const itemCount = inventory.filter((inventoryItem) => inventoryItem === item).length;
+        const slots = Array.from($("inventorySlots").children);
+        const usedSlots = slots.filter((slot) => slot.dataset.item).length;
+        const stackMessage = itemCount > 1 ? ` ${itemCount} are stacked in one slot.` : "";
+        return `${powerUpName} power-up stored for your mission (${inventory.length} total; ${usedSlots}/${slots.length} slots).${stackMessage} Drag one from its stack to use it, or use × below to remove one.`;
+      }
+
+      function hasScoopedItem() {
+        return keyOnScoop || scoopedCandy !== null;
+      }
+
+      function clearScoopedItem(message = "Scoop cleared. Click a container to collect another item.") {
+        const discardedKey = keyOnScoop;
+        scoopedCandy = null;
+        scoopedFromTarget = null;
+        keyOnScoop = false;
+        $("scoopedCandy").hidden = true;
+        $("scoopedCandy").removeAttribute("src");
+        $("scoopedKey").hidden = true;
+        if (discardedKey) {
+          keyFound = false;
+          $("progress").textContent = "Greg is still locked in the Haribo Fried Eggs container.";
+        }
+        updateSelection();
+        say(message, "popup");
+      }
+
+      function dropScoopedItemOnFloor() {
+        const item = keyOnScoop ? "Haribo Key" : scoopedCandy;
+        if (item === null) return;
+        const source = item === "Haribo Key" ? $("scoopedKey") : $("scoopedCandy");
+        const sourceBounds = source.getBoundingClientRect();
+        const sceneBounds = $("scene").getBoundingClientRect();
+        const imageSize = Math.min(sceneBounds.width * 0.07, 56);
+        const dropCount = 4 + Math.floor(Math.random() * 3);
+        const dropAssets = getCandyDropAssets(item, dropCount);
+        const sourceLeft = sourceBounds.left - sceneBounds.left;
+        const sourceTop = sourceBounds.top - sceneBounds.top;
+        for (let index = 0; index < dropCount; index += 1) {
+          const startX = sourceLeft + sourceBounds.width * (0.12 + Math.random() * 0.76);
+          const spawnY = sourceTop + sourceBounds.height * (0.12 + Math.random() * 0.76);
+          const fallingItem = document.createElement("img");
+          fallingItem.className = "candy-drop";
+          fallingItem.src = dropAssets[index % dropAssets.length];
+          fallingItem.alt = "";
+          fallingItem.style.width = `${imageSize}px`;
+          fallingItem.style.height = `${imageSize}px`;
+          fallingItem.style.left = `${startX}px`;
+          fallingItem.style.top = `${spawnY}px`;
+          $("scene").append(fallingItem);
+          const startY = Number.parseFloat(fallingItem.style.top);
+          const rotation = (Math.random() - 0.5) * 100;
+          const driftX = (Math.random() - 0.5) * imageSize * 1.5;
+          const animation = fallingItem.animate([
+            {
+              top: `${startY}px`,
+              transform: `translate(-50%, -50%) rotate(${rotation}deg) scale(1)`,
+              opacity: 1
+            },
+            {
+              top: `${sceneBounds.height * 0.92}px`,
+              transform: `translate(-50%, -50%) translateX(${driftX}px) rotate(${rotation + 160}deg) scale(.75)`,
+              opacity: 0
+            }
+          ], {
+            duration: 650 + Math.random() * 650,
+            delay: Math.random() * 220,
+            easing: "ease-in"
+          });
+          animation.onfinish = () => fallingItem.remove();
+        }
+        clearScoopedItem("what a waste. find somewhere else to put them than the floor");
+      }
+
+      function animateCandyIntoBag(item, source, sceneBounds, contentsBounds, dropPlacement) {
+        const dropCount = 4 + Math.floor(Math.random() * 3);
+        const dropAssets = getCandyDropAssets(item, dropCount);
+        const sourceBounds = source.getBoundingClientRect();
+        const imageSize = Math.min(sceneBounds.width * 0.045, 36);
+        const sourceLeft = sourceBounds.left - sceneBounds.left;
+        const sourceTop = sourceBounds.top - sceneBounds.top;
+        const contentsLeft = contentsBounds.left - sceneBounds.left;
+        const contentsTop = contentsBounds.top - sceneBounds.top;
+        const centerX = contentsLeft + contentsBounds.width * dropPlacement.x;
+        const centerY = contentsTop + contentsBounds.height * dropPlacement.y;
+        for (let index = 0; index < dropCount; index += 1) {
+          const startX = sourceLeft + sourceBounds.width * (0.12 + Math.random() * 0.76);
+          const startY = sourceTop + sourceBounds.height * (0.12 + Math.random() * 0.76);
+          const targetX = Math.max(contentsLeft, Math.min(
+            contentsLeft + contentsBounds.width,
+            centerX + (Math.random() - 0.5) * contentsBounds.width * 0.18
+          ));
+          const targetY = Math.max(contentsTop, Math.min(
+            contentsTop + contentsBounds.height,
+            centerY + (Math.random() - 0.5) * contentsBounds.height * 0.18
+          ));
+          const rotation = (Math.random() - 0.5) * 50;
+          const fallingItem = document.createElement("img");
+          fallingItem.className = "candy-drop";
+          fallingItem.src = dropAssets[index];
+          fallingItem.alt = "";
+          fallingItem.style.width = `${imageSize}px`;
+          fallingItem.style.height = `${imageSize}px`;
+          fallingItem.style.left = `${startX}px`;
+          fallingItem.style.top = `${startY}px`;
+          $("scene").append(fallingItem);
+          const animation = fallingItem.animate([
+            {
+              left: `${startX}px`,
+              top: `${startY}px`,
+              transform: `translate(-50%, -50%) rotate(${rotation}deg) scale(1)`,
+              opacity: 1
+            },
+            {
+              left: `${targetX}px`,
+              top: `${targetY}px`,
+              transform: `translate(-50%, -50%) rotate(${rotation + 90}deg) scale(.35)`,
+              opacity: 0
+            }
+          ], {
+            duration: 500 + Math.random() * 250,
+            delay: Math.random() * 120,
+            easing: "ease-in"
+          });
+          animation.onfinish = () => fallingItem.remove();
+        }
+      }
+
+      function transferScoopedItemToBag(clientX, clientY) {
+        const item = keyOnScoop ? "Haribo Key" : scoopedCandy;
+        if (!inventoryOpen || !scoopSelected || item === null || scooping || inventoryTransferAnimation) return false;
+        const inventorySlots = Array.from($("inventorySlots").children);
+        const slot = inventorySlots[inventoryItemOrder.indexOf(item)];
+        if (!slot) return false;
+
+        const source = item === "Haribo Key" ? $("scoopedKey") : $("scoopedCandy");
+        const scene = $("scene").getBoundingClientRect();
+        const bag = $("bagPickup").getBoundingClientRect();
+        const contents = $("bagContents").getBoundingClientRect();
+        const movingScoop = $("movingScoop");
+        const startX = Number.parseFloat(movingScoop.style.left) || 0;
+        const startY = Number.parseFloat(movingScoop.style.top) || 0;
+        const hasPointerPosition = Number.isFinite(clientX) && Number.isFinite(clientY) &&
+          (clientX !== 0 || clientY !== 0);
+        const requestedX = hasPointerPosition ? clientX : bag.left + bag.width / 2;
+        const requestedY = hasPointerPosition ? clientY : bag.top + bag.height / 2;
+        const dropPlacement = createBagScoopPlacement({
+          x: (requestedX - contents.left) / contents.width,
+          y: (requestedY - contents.top) / contents.height
+        });
+        const targetX = contents.left + dropPlacement.x * contents.width - scene.left;
+        const targetY = contents.top + dropPlacement.y * contents.height - scene.top;
+        const scoopTransform = heldScoopTransform;
+        scooping = true;
+        if (item !== "Haribo Key") {
+          animateCandyIntoBag(
+            item,
+            source,
+            scene,
+            contents,
+            dropPlacement
+          );
+        }
+
+        const animation = movingScoop.animate([
+          {
+            left: `${startX}px`,
+            top: `${startY}px`,
+            transform: scoopTransform,
+            opacity: 1
+          },
+          {
+            left: `${targetX}px`,
+            top: `${targetY}px`,
+            transform: "translate(-50%, -50%) rotate(250deg) scale(.65)",
+            opacity: 0.15
+          }
+        ], { duration: 650, easing: "ease-in" });
+        inventoryTransferAnimation = animation;
+        animation.onfinish = () => {
+          if (inventoryTransferAnimation !== animation) return;
+          inventoryTransferAnimation = null;
+          scooping = false;
+          const storedItem = storeScoopedItem(slot, dropPlacement);
+          if (!storedItem) {
+            source.hidden = false;
+            moveScoop(lastPointerClientX, lastPointerClientY);
+            say("Your bag is full. Make room in your inventory to store this scoop.");
+            return;
+          }
+          moveScoop(lastPointerClientX, lastPointerClientY);
+          say(storedItemMessage(storedItem));
+        };
+        animation.oncancel = () => {
+          if (inventoryTransferAnimation !== animation) return;
+          inventoryTransferAnimation = null;
+          scooping = false;
+        };
+        return true;
+      }
+
+      function removeInventoryItem(item) {
+        const slot = Array.from($("inventorySlots").children)
+          .find((candidate) => candidate.dataset.item === item);
+        if (!slot) return;
+        const slotIndex = Array.from($("inventorySlots").children).indexOf(slot) + 1;
+        const itemButton = slot.querySelector(".inventory-slot");
+        const variants = JSON.parse(slot.dataset.variants || "[]");
+        variants.shift();
+        const itemIndex = inventory.indexOf(item);
+        if (itemIndex !== -1) inventory.splice(itemIndex, 1);
+        if (variants.length > 0) {
+          slot.dataset.variants = JSON.stringify(variants);
+          updateInventoryEntry(slot);
+        } else {
+          itemButton.replaceChildren();
+          delete slot.dataset.item;
+          delete slot.dataset.count;
+          delete slot.dataset.variants;
+          delete slot.dataset.nextVariant;
+          itemButton.setAttribute("aria-pressed", "false");
+          itemButton.setAttribute("aria-label", `Empty inventory slot ${slotIndex}`);
+          const removeButton = slot.querySelector(".inventory-remove");
+          removeButton.hidden = true;
+          removeButton.setAttribute("aria-label", "Remove item from inventory");
+          const countBadge = slot.querySelector(".inventory-count");
+          countBadge.hidden = true;
+          countBadge.textContent = "";
+        }
+        if (item === "Haribo Key" && !unlocked) {
+          keyFound = false;
+          keySelected = false;
+          $("keyItem").hidden = true;
+        }
+        updateSelection();
+        renderBagContents();
+      }
+
+      function moveScoop(clientX, clientY) {
+        const scene = $("scene").getBoundingClientRect();
+        const scoop = $("movingScoop");
+        const x = Math.max(0, Math.min(scene.width, clientX - scene.left));
+        const y = Math.max(0, Math.min(scene.height, clientY - scene.top));
+        scoop.style.left = `${x}px`;
+        scoop.style.top = `${y}px`;
+      }
+
+      function getScoopContactPoint() {
+        const scene = $("scene").getBoundingClientRect();
+        const scoop = $("movingScoop");
+        const left = Number.parseFloat(scoop.style.left) || 0;
+        const top = Number.parseFloat(scoop.style.top) || 0;
+        return {
+          x: scene.left + left + (scoopContactPoint.x - scoopGripPoint.x) * scoop.offsetWidth,
+          y: scene.top + top + (scoopContactPoint.y - scoopGripPoint.y) * scoop.offsetHeight
+        };
+      }
+
+      function getScoopContactPoints() {
+        const scene = $("scene").getBoundingClientRect();
+        const scoop = $("movingScoop");
+        const left = Number.parseFloat(scoop.style.left) || 0;
+        const top = Number.parseFloat(scoop.style.top) || 0;
+        return scoopContactArea.map((point) => ({
+          x: scene.left + left + (point.x - scoopGripPoint.x) * scoop.offsetWidth,
+          y: scene.top + top + (point.y - scoopGripPoint.y) * scoop.offsetHeight
+        }));
+      }
+
+      $("scene").addEventListener("pointermove", (event) => {
+        const bag = $("bagPickup").getBoundingClientRect();
+        const overOpenBag = inventoryOpen &&
+          event.clientX >= bag.left && event.clientX <= bag.right &&
+          event.clientY >= bag.top && event.clientY <= bag.bottom;
+        if (event.pointerId === scoopPickupPointerId) {
+          const deltaX = event.clientX - scoopPickupStartX;
+          const deltaY = event.clientY - scoopPickupStartY;
+          if (!scoopPickupMoved && deltaX * deltaX + deltaY * deltaY >= 36) {
+            scoopPickupMoved = true;
+            scoopSelected = true;
+            updateSelection();
+          }
+          if (scoopPickupMoved) {
+            moveScoop(event.clientX, event.clientY);
+            event.preventDefault();
+          }
+        }
+        if (scoopSelected && !scooping && (!hasScoopedItem() || scoopDragging)) {
+          moveScoop(event.clientX, event.clientY);
+        }
+        if (keySelected) moveKey(event.clientX, event.clientY);
+        if (!overOpenBag) bagFullNoticeShown = false;
+      });
+
+      $("scene").addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        if (!scoopSelected) {
+          if (complete || keySelected || scooping || !$("scoopTarget").contains(event.target)) return;
+          scoopPickupPointerId = event.pointerId;
+          scoopPickupStartX = event.clientX;
+          scoopPickupStartY = event.clientY;
+          scoopPickupMoved = false;
+          $("scoopTarget").setPointerCapture(event.pointerId);
+          return;
+        }
+        if (!hasScoopedItem() || scooping || scoopDragging) return;
+        if (!$("movingScoop").contains(event.target)) return;
+        const scoopBounds = $("movingScoop").getBoundingClientRect();
+        const handleHit = event.clientX >= scoopBounds.left + scoopBounds.width * 0.8 &&
+          event.clientY >= scoopBounds.top + scoopBounds.height * 0.3 &&
+          event.clientY <= scoopBounds.top + scoopBounds.height * 0.7;
+        if (!handleHit) return;
+        scoopDragging = true;
+        scoopDragPointerId = event.pointerId;
+        scoopDragStartX = event.clientX;
+        scoopDragStartY = event.clientY;
+        scoopDragMoved = false;
+        suppressNextDragClick = true;
+        $("scene").setPointerCapture(event.pointerId);
+        moveScoop(event.clientX, event.clientY);
+        event.preventDefault();
+      });
+
+      $("scene").addEventListener("pointerup", (event) => {
+        if (event.pointerId !== scoopPickupPointerId) return;
+        if (scoopPickupMoved) {
+          moveScoop(event.clientX, event.clientY);
+          suppressNextDragClick = true;
+        }
+        scoopPickupPointerId = null;
+        scoopPickupMoved = false;
+        if ($("scoopTarget").hasPointerCapture(event.pointerId)) {
+          $("scoopTarget").releasePointerCapture(event.pointerId);
+        }
+      });
+
+      $("scene").addEventListener("pointerup", (event) => {
+        if (!scoopDragging || event.pointerId !== scoopDragPointerId) return;
+        moveScoop(event.clientX, event.clientY);
+        scoopDragging = false;
+        scoopDragPointerId = null;
+        const dragged = scoopDragMoved;
+        const bag = $("bagPickup").getBoundingClientRect();
+        const bagHitSlop = Math.min(18, $("movingScoop").offsetWidth * 0.1);
+        const bagContactPoint = getScoopContactPoints().find((point) =>
+          point.x >= bag.left - bagHitSlop && point.x <= bag.right + bagHitSlop &&
+          point.y >= bag.top - bagHitSlop && point.y <= bag.bottom + bagHitSlop) ||
+          (event.clientX >= bag.left - bagHitSlop && event.clientX <= bag.right + bagHitSlop &&
+            event.clientY >= bag.top - bagHitSlop && event.clientY <= bag.bottom + bagHitSlop
+            ? { x: event.clientX, y: event.clientY }
+            : null);
+        const overBag = dragged && bagDiscovered && !bagAnimation && bagContactPoint;
+        scoopDragMoved = false;
+        if (overBag) {
+          if (!inventoryOpen) setInventoryOpen(true);
+          if (!transferScoopedItemToBag(bagContactPoint.x, bagContactPoint.y) && !bagFullNoticeShown) {
+            say("Your bag is full. Make room in your inventory to store this scoop.");
+            bagFullNoticeShown = true;
+          }
+        } else if (dragged) {
+          dropScoopedItemOnFloor();
+        }
+        if ($("scene").hasPointerCapture(event.pointerId)) {
+          $("scene").releasePointerCapture(event.pointerId);
+        }
+      });
+
+      $("scene").addEventListener("pointermove", (event) => {
+        if (!scoopDragging || event.pointerId !== scoopDragPointerId) return;
+        const deltaX = event.clientX - scoopDragStartX;
+        const deltaY = event.clientY - scoopDragStartY;
+        if (deltaX * deltaX + deltaY * deltaY >= 36) scoopDragMoved = true;
+      });
+
+      $("scene").addEventListener("pointercancel", () => {
+        scoopPickupPointerId = null;
+        scoopPickupMoved = false;
+        scoopDragging = false;
+        scoopDragPointerId = null;
+        scoopDragMoved = false;
+        suppressNextDragClick = false;
+      });
+
+      $("scene").addEventListener("click", (event) => {
+        if (!suppressNextDragClick) return;
+        suppressNextDragClick = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+
+      $("scene").addEventListener("click", (event) => {
+        if (retargetingScoopClick || !scoopSelected || scooping || scoopDragging) return;
+        const clickedElement = event.target instanceof Element ? event.target : null;
+        if (!clickedElement || clickedElement.closest(
+          "#bagPickup, #inventory, #scoopTarget, #bagDiscoveryTarget, #lockTarget, #eggsTarget, #gregHotspot"
+        )) return;
+        lastPointerClientX = event.clientX;
+        lastPointerClientY = event.clientY;
+        moveScoop(event.clientX, event.clientY);
+        const contactPoint = getScoopContactPoint();
+        const contactPoints = getScoopContactPoints();
+        const contactTarget = Array.from(document.querySelectorAll(".candy-target, #keysTarget"))
+          .map((target) => ({ target, bounds: target.getBoundingClientRect() }))
+          .filter(({ bounds }) => contactPoints.some((point) =>
+            point.x >= bounds.left && point.x <= bounds.right &&
+            point.y >= bounds.top && point.y <= bounds.bottom))
+          .sort((a, b) => {
+            const distanceToBounds = ({ bounds }) => Math.hypot(
+              Math.max(bounds.left - contactPoint.x, 0, contactPoint.x - bounds.right),
+              Math.max(bounds.top - contactPoint.y, 0, contactPoint.y - bounds.bottom)
+            );
+            const distanceDifference = distanceToBounds(a) - distanceToBounds(b);
+            if (distanceDifference !== 0) return distanceDifference;
+            const distanceToCenter = ({ bounds }) => Math.hypot(
+              (bounds.left + bounds.right) / 2 - contactPoint.x,
+              (bounds.top + bounds.bottom) / 2 - contactPoint.y
+            );
+            return distanceToCenter(a) - distanceToCenter(b);
+          })[0]?.target;
+        const clickedTarget = clickedElement.closest(".candy-target, #keysTarget");
+        if (contactTarget === clickedTarget) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (contactTarget) {
+          retargetingScoopClick = true;
+          contactTarget.click();
+          retargetingScoopClick = false;
+        }
+      }, true);
+
+      $("bagDiscoveryTarget").addEventListener("click", () => {
+        if (bagDiscovered) return;
+        if (scoopSelected || keySelected) {
+          say("You can only hold one object at a time.", "popup");
+          return;
+        }
+        bagDiscovered = true;
+        $("bagDiscoveryTarget").hidden = true;
+        const bag = $("bagPickup");
+        bag.hidden = false;
+        bag.disabled = true;
+        const landingLeft = getBagLandingLeft();
+        const landingTop = getComputedStyle(bag).getPropertyValue("--bag-drop-top").trim();
+        const animation = bag.animate([
+          { left: "90%", top: "43%", transform: "translateX(-50%) scale(.2)", opacity: 0 },
+          { left: "90%", top: "43%", transform: "translateX(-50%) scale(1.1)", opacity: 1, offset: 0.2 },
+          { left: `${landingLeft}px`, top: landingTop, transform: "translateX(-50%) scale(1)", opacity: 1 }
+        ], { duration: 900, easing: "ease-out" });
+        bagAnimation = animation;
+        animation.onfinish = () => {
+          if (bagAnimation !== animation) return;
+          bag.style.left = `${landingLeft}px`;
+          bag.style.top = landingTop;
+          bagAnimation = null;
+          bag.disabled = false;
+          say("You found a candy bag! Click it to open your inventory, or drag a loaded scoop onto it.", "popup");
+        };
+      });
+
+      function getBagLandingLeft() {
+        const inventoryPanel = $("inventory");
+        const wasHidden = inventoryPanel.hidden;
+        const priorVisibility = inventoryPanel.style.visibility;
+        inventoryPanel.hidden = false;
+        inventoryPanel.style.visibility = "hidden";
+        const sceneLeft = $("scene").getBoundingClientRect().left;
+        const inventoryLeft = inventoryPanel.getBoundingClientRect().left - sceneLeft;
+        inventoryPanel.hidden = wasHidden;
+        inventoryPanel.style.visibility = priorVisibility;
+
+        const bag = $("bagPickup");
+        const bagWidth = bag.getBoundingClientRect().width;
+        const gap = Number.parseFloat(getComputedStyle(bag).getPropertyValue("--bag-inventory-gap")) || 8;
+        return inventoryLeft - bagWidth / 2 - gap;
+      }
+
+      function setInventoryOpen(open) {
+        inventoryOpen = open;
+        $("inventory").hidden = !open;
+        $("inventory").classList.toggle("is-open", open);
+        $("bagImage").src = open ? "./bag_open.png" : "./bag.png";
+        const bag = $("bagPickup");
+        bag.setAttribute("aria-expanded", String(open));
+        bag.setAttribute(
+          "aria-label",
+          open ? "Close the candy bag inventory" : "Open the candy bag inventory"
+        );
+        bag.style.left = `${getBagLandingLeft()}px`;
+      }
+
+      window.addEventListener("resize", () => {
+        if (!bagDiscovered || bagAnimation) return;
+        const bag = $("bagPickup");
+        bag.style.left = `${getBagLandingLeft()}px`;
+        bag.style.top = getComputedStyle(bag).getPropertyValue("--bag-drop-top").trim();
+      });
+
+      $("bagPickup").addEventListener("click", () => {
+        if (!bagDiscovered || bagAnimation || scooping || inventoryTransferAnimation) return;
+        if (scoopSelected && hasScoopedItem()) {
+          setInventoryOpen(true);
+          const contents = $("bagContents").getBoundingClientRect();
+          if (!transferScoopedItemToBag(
+            contents.left + contents.width / 2,
+            contents.top + contents.height / 2
+          )) {
+            say("Your bag is full. Make room in your inventory to store this scoop.");
+          }
+          return;
+        }
+        setInventoryOpen(!inventoryOpen);
+        if (inventoryOpen) {
+          bagFullNoticeShown = false;
+          say(hasScoopedItem()
+            ? "Pick up the loaded scoop, then drag it into the open bag or click the bag while holding it to pour."
+            : "Scoop a candy or key, then drag the loaded scoop into the bag. Use × below an inventory item to remove one.");
+        }
+      });
+
+      function moveKey(clientX, clientY) {
+        const scene = $("scene").getBoundingClientRect();
+        const x = Math.max(0, Math.min(scene.width, clientX - scene.left));
+        const y = Math.max(0, Math.min(scene.height, clientY - scene.top));
+        $("keyItem").style.left = `${x}px`;
+        $("keyItem").style.top = `${y}px`;
+      }
+
+      function animateScoopInto(target, onFinish) {
+        const scene = $("scene").getBoundingClientRect();
+        const bounds = target.getBoundingClientRect();
+        const movingScoop = $("movingScoop");
+        const startX = Number.parseFloat(movingScoop.style.left) || 0;
+        const startY = Number.parseFloat(movingScoop.style.top) || 0;
+        const targetX = bounds.left + bounds.width / 2 - scene.left +
+          movingScoop.offsetWidth * (scoopGripPoint.x - scoopContactPoint.x);
+        const targetY = bounds.top + bounds.height / 2 - scene.top +
+          movingScoop.offsetHeight * (scoopGripPoint.y - scoopContactPoint.y);
+        const scoopTransform = heldScoopTransform;
+        scooping = true;
+        const animation = movingScoop.animate([
+          { left: `${startX}px`, top: `${startY}px`, transform: scoopTransform, offset: 0 },
+          {
+            left: `${targetX}px`,
+            top: `${targetY}px`,
+            transform: "translate(-93%, -47%) rotate(220deg) scaleY(-1)",
+            offset: 0.65
+          },
+          {
+            left: `${targetX}px`,
+            top: `${targetY - scene.height * 0.04}px`,
+            transform: scoopTransform,
+            offset: 1
+          }
+        ], { duration: 850, easing: "ease-in-out" });
+        scoopAnimation = animation;
+        animation.onfinish = () => {
+          if (scoopAnimation !== animation) return;
+          movingScoop.style.left = `${targetX}px`;
+          movingScoop.style.top = `${targetY - scene.height * 0.04}px`;
+          scoopAnimation = null;
+          scooping = false;
+          scoopSelected = true;
+          updateSelection();
+          moveScoop(lastPointerClientX, lastPointerClientY);
+          onFinish();
+        };
+      }
+
+      $("scoopTarget").addEventListener("click", (event) => {
+        if (complete || scooping) return;
+        if (keySelected) {
+          say("You can only hold one object at a time.", "popup");
+          return;
+        }
+        const droppingLoadedScoop = scoopSelected && hasScoopedItem();
+        if (droppingLoadedScoop) dropScoopedItemOnFloor();
+        scoopSelected = !scoopSelected;
+        if (scoopSelected) {
+          $("movingScoop").hidden = false;
+          moveScoop(event.clientX, event.clientY);
+        }
+        updateSelection();
+        say(scoopSelected
+          ? "Scoop selected! Click a candy tub to scoop a treat, or the Haribo Keys tub to find the key."
+          : droppingLoadedScoop
+            ? "Scoop put down. Its contents spilled onto the floor."
+            : "Scoop put down. Pick it up before touching the sweets.");
+      });
+
+      function collectCandy(candy, target) {
+        if (complete || scooping) return;
+        if (!scoopSelected) {
+          say("You're getting the candy dirty!", "popup");
+          return;
+        }
+        if (scoopedCandy !== null || keyOnScoop) {
+          if (scoopedFromTarget === target) {
+            clearScoopedItem();
+            return;
+          }
+          say("Your scoop is full! Click the same container again to clear it.", "popup");
+          return;
+        }
+        say(`Scooping ${candy}...`);
+        animateScoopInto(target, () => {
+          scoopedCandy = candy;
+          scoopedFromTarget = target;
+          $("scoopedCandy").src = scoopCandyAssets[candy];
+          $("scoopedCandy").style.clipPath = createScoopSilhouette();
+          $("scoopedCandy").hidden = false;
+          updateSelection();
+          const powerUpName = candyPowerUpNames[candy];
+          say(
+            `Yummy! You have collected a ${powerUpName}! ${inventoryOpen
+              ? "Hold and drag the loaded scoop into the open bag, then release to drop it into your inventory."
+              : "Drag the loaded scoop into the bag and release; it opens automatically to store your candy."} Collect gummy tools and power-ups to help Greg complete each level.`
+          );
+        });
+      }
+
+      document.querySelectorAll(".candy-target").forEach((target) => {
+        target.addEventListener("click", () => collectCandy(target.dataset.candy, target));
+      });
+
+      $("keysTarget").addEventListener("click", () => {
+        if (complete || scooping) return;
+        if (!scoopSelected) {
+          say("You're getting the candy dirty!", "popup");
+          return;
+        }
+        if (keyOnScoop && scoopedFromTarget === $("keysTarget")) {
+          clearScoopedItem();
+          return;
+        }
+        if (scoopedCandy !== null || keyOnScoop) {
+          say("Your scoop is full! Click the same container again to clear it.", "popup");
+          return;
+        }
+        if (keyFound) {
+          return;
+        }
+        say("Scooping a key out of the Haribo Keys tub...");
+        animateScoopInto($("keysTarget"), () => {
+          keyFound = true;
+          keyOnScoop = true;
+          scoopedFromTarget = $("keysTarget");
+          $("scoopedKey").style.clipPath = createScoopSilhouette();
+          $("scoopedKey").hidden = false;
+          updateSelection();
+          $("progress").textContent = inventoryOpen
+            ? "Drag the loaded scoop into the open bag and release it, then select the stored key to unlock the lock."
+            : "Drag the loaded scoop into the bag and release; it opens automatically. Select the stored key to unlock the lock.";
+          say("The key lands on top of the scoop. Drag the loaded scoop into the bag and release; it opens automatically to store the key, then select it to unlock the lock.");
+        });
+      });
+
+      function getInventoryDragAsset(item) {
+        const slot = Array.from($("inventorySlots").children)
+          .find((candidate) => candidate.dataset.item === item);
+        const variants = JSON.parse(slot?.dataset.variants || "[]");
+        return variants[0] || candyAssets[item];
+      }
+
+      function positionInventoryDragCopy(clientX, clientY) {
+        const scene = $("scene").getBoundingClientRect();
+        const x = Math.max(0, Math.min(scene.width, clientX - scene.left));
+        const y = Math.max(0, Math.min(scene.height, clientY - scene.top));
+        if (inventoryDragItem === "Haribo Key") {
+          $("keyItem").hidden = false;
+          moveKey(scene.left + x, scene.top + y);
+          return;
+        }
+        if (!inventoryDragCopy) return;
+        inventoryDragCopy.style.left = `${x}px`;
+        inventoryDragCopy.style.top = `${y}px`;
+      }
+
+      function resetInventoryDrag() {
+        if (inventoryDragCopy) {
+          inventoryDragCopy.remove();
+          inventoryDragCopy = null;
+        }
+        inventoryDragPointerId = null;
+        inventoryDragItem = null;
+        inventoryDragMoved = false;
+      }
+
+      $("inventorySlots").addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0 || !inventoryOpen ||
+            complete || scooping || inventoryDragPointerId !== null) return;
+        const target = event.target instanceof Element ? event.target : null;
+        const slotButton = target?.closest(".inventory-slot");
+        const slot = slotButton?.closest(".inventory-entry");
+        const item = slot?.dataset.item;
+        if (!item || (item === "Haribo Key" && unlocked)) return;
+        if (scoopSelected || (keySelected && item !== "Haribo Key")) {
+          say("You can only hold one object at a time.", "popup");
+          return;
+        }
+        inventoryDragPointerId = event.pointerId;
+        inventoryDragItem = item;
+        inventoryDragStartX = event.clientX;
+        inventoryDragStartY = event.clientY;
+        inventoryDragMoved = false;
+      });
+
+      window.addEventListener("pointermove", (event) => {
+        if (event.pointerId !== inventoryDragPointerId) return;
+        const deltaX = event.clientX - inventoryDragStartX;
+        const deltaY = event.clientY - inventoryDragStartY;
+        if (!inventoryDragMoved && deltaX * deltaX + deltaY * deltaY < 36) return;
+        if (!inventoryDragMoved) {
+          inventoryDragMoved = true;
+          suppressNextInventoryClick = true;
+          if (inventoryDragItem === "Haribo Key") {
+            keySelected = true;
+            updateSelection();
+          } else {
+            inventoryDragCopy = document.createElement("img");
+            inventoryDragCopy.className = "inventory-drag-copy";
+            const dragAsset = getInventoryDragAsset(inventoryDragItem);
+            inventoryDragCopy.src = dragAsset;
+            inventoryDragCopy.alt = "";
+            inventoryDragCopy.draggable = false;
+            $("scene").append(inventoryDragCopy);
+          }
+        }
+        positionInventoryDragCopy(event.clientX, event.clientY);
+        event.preventDefault();
+      }, { passive: false });
+
+      window.addEventListener("pointerup", (event) => {
+        if (event.pointerId !== inventoryDragPointerId) return;
+        const draggedItem = inventoryDragItem;
+        const dragged = inventoryDragMoved;
+        if (dragged) {
+          suppressNextInventoryClick = true;
+          if (draggedItem === "Haribo Key") {
+            positionInventoryDragCopy(event.clientX, event.clientY);
+            const lock = $("lockTarget").getBoundingClientRect();
+            const droppedOnLock = event.clientX >= lock.left && event.clientX <= lock.right &&
+              event.clientY >= lock.top && event.clientY <= lock.bottom;
+            if (droppedOnLock) {
+              $("lockTarget").click();
+            } else {
+              keySelected = false;
+              $("keyItem").hidden = true;
+              updateSelection();
+            }
+          } else {
+            removeInventoryItem(draggedItem);
+            const remaining = inventory.filter((item) => item === draggedItem).length;
+            say(remaining > 0
+              ? `One ${draggedItem} used. ${remaining} remain in its stack.`
+              : `${draggedItem} used.`);
+          }
+        }
+        resetInventoryDrag();
+        if (dragged) {
+          window.setTimeout(() => {
+            suppressNextInventoryClick = false;
+          }, 0);
+        }
+      });
+
+      window.addEventListener("pointercancel", (event) => {
+        if (event.pointerId !== inventoryDragPointerId) return;
+        if (inventoryDragItem === "Haribo Key") {
+          keySelected = false;
+          $("keyItem").hidden = true;
+          updateSelection();
+        }
+        resetInventoryDrag();
+        suppressNextInventoryClick = false;
+      });
+
+      window.addEventListener("click", (event) => {
+        if (!suppressNextInventoryClick || !event.isTrusted) return;
+        suppressNextInventoryClick = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+
+      $("inventorySlots").addEventListener("click", (event) => {
+        const removeButton = event.target.closest(".inventory-remove");
+        const removeSlot = removeButton?.closest(".inventory-entry");
+        if (removeSlot?.dataset.item && inventoryOpen && !complete && !scooping) {
+          const item = removeSlot.dataset.item;
+          removeInventoryItem(item);
+          const remaining = inventory.filter((inventoryItem) => inventoryItem === item).length;
+          say(remaining > 0
+            ? `One ${item} removed. ${remaining} remain in your inventory.`
+            : `${item} removed from your inventory.`);
+          return;
+        }
+        const slotButton = event.target.closest(".inventory-slot");
+        const slot = slotButton?.closest(".inventory-entry");
+        if (!slot || !inventoryOpen || complete || scooping) return;
+        if (slot.dataset.item === "Haribo Key") {
+          if (scoopSelected) {
+            say("You can only hold one object at a time.", "popup");
+            return;
+          }
+          if (unlocked) return;
+          keySelected = !keySelected;
+          if (keySelected) {
+            const bounds = slot.getBoundingClientRect();
+            $("keyItem").hidden = false;
+            moveKey(
+              bounds.left + bounds.width / 2,
+              bounds.top + bounds.height / 2
+            );
+          } else {
+            $("keyItem").hidden = true;
+          }
+          updateSelection();
+          say(keySelected
+            ? "Key selected from your inventory! Click the lock on the Haribo Fried Eggs container."
+            : "Key deselected. Select it from your inventory when you're ready to unlock the lock.");
+          return;
+        }
+        if (slot.dataset.item) {
+          say("Use the × button below this item to remove it.");
+          return;
+        }
+        if (hasScoopedItem()) {
+          say("Hold and drag the loaded scoop into the open bag, then release to drop it into your inventory.");
+        }
+      });
+
+      $("lockTarget").addEventListener("click", () => {
+        if (complete || unlocked || scooping || unlocking) return;
+        if (!keyFound) {
+          say("It's padlocked.", "padlocked");
+          wiggleEggsContainer();
+          return;
+        }
+        if (keyOnScoop) {
+          say("Too many keys! I just need one.", "popup");
+          return;
+        }
+        if (!keySelected) {
+          say("Select the key from your inventory first, then click the lock.", "warn");
+          return;
+        }
+        unlocking = true;
+        keySelected = false;
+        updateSelection();
+        const scene = $("scene").getBoundingClientRect();
+        const lock = $("lockClosed").getBoundingClientRect();
+        const targetX = lock.left + lock.width / 2 - scene.left;
+        const targetY = lock.top + lock.height / 2 - scene.top;
+        const keyItem = $("keyItem");
+        const startX = Number.parseFloat(keyItem.style.left) || targetX;
+        const startY = Number.parseFloat(keyItem.style.top) || targetY;
+        const animation = keyItem.animate([
+          {
+            left: `${startX}px`,
+            top: `${startY}px`,
+            transform: "translate(-50%, -50%) rotate(90deg) scale(1.08)",
+            opacity: 1
+          },
+          {
+            left: `${targetX}px`,
+            top: `${targetY}px`,
+            transform: "translate(-50%, -50%) rotate(90deg) scale(.12)",
+            opacity: 0
+          }
+        ], { duration: 420, easing: "ease-in" });
+        unlockAnimation = animation;
+        animation.onfinish = () => {
+          if (unlockAnimation !== animation) return;
+          unlockAnimation = null;
+          unlocked = true;
+          keyItem.hidden = true;
+          removeInventoryItem("Haribo Key");
+          $("lockClosed").hidden = true;
+          const lockOpen = $("lockOpen");
+          lockOpen.hidden = false;
+          const openingAnimation = lockOpen.animate([
+            { transform: "scale(.8)" },
+            { transform: "scale(1.12)" },
+            { transform: "scale(1)" }
+          ], { duration: 260, easing: "ease-out" });
+          lockOpenAnimation = openingAnimation;
+          openingAnimation.onfinish = () => {
+            if (lockOpenAnimation !== openingAnimation) return;
+            lockOpenAnimation = null;
+            lockOpen.hidden = true;
+
+            const happyGreg = $("happyGreg");
+            const scene = $("scene").getBoundingClientRect();
+            const startX = scene.width * 0.135;
+            const startY = scene.height * 0.58;
+            const middleX = scene.width * 0.5;
+            const middleY = scene.height * 0.52;
+            $("sadGreg").hidden = true;
+            happyGreg.hidden = false;
+            happyGreg.style.left = `${startX}px`;
+            happyGreg.style.top = `${startY}px`;
+            happyGreg.style.transform = "translate(-50%, -50%)";
+            const gregAnimation = happyGreg.animate([
+              {
+                left: `${startX}px`,
+                top: `${startY}px`,
+                transform: "translate(-50%, -50%) scale(.9)",
+                offset: 0
+              },
+              {
+                left: `${middleX}px`,
+                top: `${middleY}px`,
+                transform: "translate(-50%, -50%) scale(1.2)",
+                offset: 1
+              }
+            ], { duration: 900, easing: "ease-in-out", fill: "forwards" });
+            gregHappyAnimation = gregAnimation;
+            gregAnimation.onfinish = () => {
+              if (gregHappyAnimation !== gregAnimation) return;
+              happyGreg.style.left = `${middleX}px`;
+              happyGreg.style.top = `${middleY}px`;
+              happyGreg.style.transform = "translate(-50%, -50%) scale(1.2)";
+              gregHappyAnimation = null;
+              unlocking = false;
+              $("progress").textContent = "Greg is happy and the lock is open. Click the eggs tub to free him.";
+              say("The lock opens and Greg is smiling. Click the eggs tub to free him.");
+            };
+          };
+          say("The key clicks into the lock.");
+        };
+      });
+
+      $("eggsTarget").addEventListener("click", () => {
+        if (complete || scooping || unlocking) return;
+        if (!unlocked) {
+          say("Greg is still locked inside! Use the grown key on the padlock first.", "warn");
+          return;
+        }
+        complete = true;
+        $("sadGreg").hidden = true;
+        const happyGreg = $("happyGreg");
+        happyGreg.hidden = false;
+        const scene = $("scene").getBoundingClientRect();
+        const startX = Number.parseFloat(happyGreg.style.left) || scene.width * 0.5;
+        const startY = Number.parseFloat(happyGreg.style.top) || scene.height * 0.52;
+        const startTransform = happyGreg.style.transform || "translate(-50%, -50%) scale(1.2)";
+        const animation = happyGreg.animate([
+          {
+            left: `${startX}px`,
+            top: `${startY}px`,
+            transform: startTransform,
+            offset: 0
+          },
+          {
+            left: `${startX}px`,
+            top: `${startY}px`,
+            transform: "translate(-50%, -50%) rotate(0deg) scale(1.5)",
+            offset: 0.14
+          },
+          {
+            left: `${startX}px`,
+            top: `${startY}px`,
+            transform: "translate(-50%, -50%) rotate(-4deg) scale(1.5)",
+            offset: 0.28
+          },
+          {
+            left: `${startX}px`,
+            top: `${scene.height * 0.48}px`,
+            transform: "translate(-50%, -50%) rotate(-10deg) scale(1.4)",
+            offset: 0.48
+          },
+          {
+            left: `${scene.width * 0.12}px`,
+            top: `${scene.height * 0.85}px`,
+            transform: "translate(-50%, -50%) rotate(8deg) scale(1.35)",
+            offset: 0.7
+          },
+          {
+            left: `${scene.width * -0.08}px`,
+            top: `${scene.height * 0.85}px`,
+            transform: "translate(-50%, -50%) rotate(-12deg) scale(1.35)",
+            offset: 1
+          }
+        ], { duration: 2200, easing: "ease-in-out" });
+        gregEscapeAnimation = animation;
+        animation.onfinish = () => {
+          if (gregEscapeAnimation !== animation) return;
+          gregEscapeAnimation = null;
+          happyGreg.hidden = true;
+        };
+        $("progress").textContent = "Greg is free and smiling.";
+        say("Greg is free and smiling.");
+      });
+
+      $("gregHotspot").addEventListener("click", () => {
+        if (unlocked) {
+          $("eggsTarget").click();
+          return;
+        }
+        say("Greg the Egg: Free me!", "popup");
+      });
+
+      $("restart").addEventListener("click", () => {
+        document.querySelectorAll(".candy-drop").forEach((drop) => {
+          drop.getAnimations().forEach((animation) => animation.cancel());
+          drop.remove();
+        });
+        if (inventoryDragCopy) inventoryDragCopy.remove();
+        inventoryDragCopy = null;
+        inventoryDragPointerId = null;
+        inventoryDragItem = null;
+        inventoryDragMoved = false;
+        suppressNextInventoryClick = false;
+        if (scoopAnimation) {
+          scoopAnimation.cancel();
+          scoopAnimation = null;
+        }
+        if (bagAnimation) {
+          bagAnimation.cancel();
+          bagAnimation = null;
+        }
+        if (inventoryTransferAnimation) {
+          inventoryTransferAnimation.cancel();
+        }
+        if (unlockAnimation) {
+          unlockAnimation.cancel();
+          unlockAnimation = null;
+        }
+        if (lockOpenAnimation) {
+          lockOpenAnimation.cancel();
+          lockOpenAnimation = null;
+        }
+        if (gregHappyAnimation) {
+          gregHappyAnimation.cancel();
+          gregHappyAnimation = null;
+        }
+        if (gregEscapeAnimation) {
+          gregEscapeAnimation.cancel();
+          gregEscapeAnimation = null;
+        }
+        scooping = false;
+        scoopDragging = false;
+        scoopDragPointerId = null;
+        scoopPickupPointerId = null;
+        scoopPickupMoved = false;
+        scoopDragMoved = false;
+        suppressNextDragClick = false;
+        unlocking = false;
+        scoopSelected = false;
+        bagDiscovered = false;
+        bagFullNoticeShown = false;
+        inventoryOpen = false;
+        $("bagDiscoveryTarget").hidden = false;
+        $("bagPickup").hidden = true;
+        $("bagPickup").disabled = false;
+        $("bagPickup").setAttribute("aria-expanded", "false");
+        $("bagPickup").setAttribute("aria-label", "Open the candy bag inventory");
+        $("bagImage").src = "./bag.png";
+        $("bagPickup").style.left = "";
+        $("bagPickup").style.top = "";
+        $("inventory").hidden = true;
+        $("inventory").classList.remove("is-open");
+        scoopedCandy = null;
+        scoopedFromTarget = null;
+        $("scoopedCandy").hidden = true;
+        $("scoopedCandy").removeAttribute("src");
+        inventory.length = 0;
+        bagContentsZIndex = 1;
+        Array.from($("inventorySlots").children).forEach((slot, index) => {
+          const itemButton = slot.querySelector(".inventory-slot");
+          itemButton.replaceChildren();
+          delete slot.dataset.item;
+          delete slot.dataset.count;
+          delete slot.dataset.variants;
+          delete slot.dataset.nextVariant;
+          itemButton.setAttribute("aria-pressed", "false");
+          itemButton.setAttribute("aria-label", `Empty inventory slot ${index + 1}`);
+          slot.querySelector(".inventory-remove").hidden = true;
+          const countBadge = slot.querySelector(".inventory-count");
+          countBadge.hidden = true;
+          countBadge.textContent = "";
+        });
+        renderBagContents();
+        keyFound = false;
+        keyOnScoop = false;
+        keySelected = false;
+        unlocked = false;
+        complete = false;
+        $("scoopedKey").hidden = true;
+        $("keyItem").hidden = true;
+        $("keyItem").classList.remove("selected");
+        $("keyItem").style.left = "";
+        $("keyItem").style.top = "";
+        $("lockClosed").hidden = false;
+        $("lockOpen").hidden = true;
+        $("lockOpen").style.transform = "";
+        $("happyGreg").hidden = true;
+        $("happyGreg").style.left = "";
+        $("happyGreg").style.top = "";
+        $("happyGreg").style.transform = "";
+        $("sadGreg").hidden = false;
+        $("progress").textContent = "Greg is still locked in the Haribo Fried Eggs container.";
+        updateSelection();
+        say("Click the scoop on the metal tray to pick it up, then click the Haribo Keys tub.");
+      });
+
+      say(
+        "Help Greg escape from his container! Scoop candies to prepare for his journey to reunite with his family.",
+        "intro",
+        9000
+      );
+    })();
+  </script>
 </body>
 </html>
